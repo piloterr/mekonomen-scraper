@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Mekonomen Scraper API by Piloterr – scrape Mekonomen data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mekonomen-scraper"><img src="images/banner.png" alt="Mekonomen Scraper API by Piloterr – scrape Mekonomen data as JSON" width="100%"></a>
 </p>
 
 # Mekonomen Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=mekonomen-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Mekonomen Scraper API** lets you extract public data from Mekonomen as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Mekonomen Product API** — One car part from mekonomen.se.
-- **Mekonomen Search API** — Car parts and accessories on mekonomen.se.
+- **Mekonomen Product API** — Get the name, brand, article number, price in Swedish kronor, image and stock status of a car part from its mekonomen.se product URL.
+- **Mekonomen Search API** — Search car parts on mekonomen.se by keyword or results URL and get names, brands, article numbers, prices in Swedish kronor and images.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Mekonomen Product API](#mekonomen-product-api) | `/v2/mekonomen/product` | 200 | One car part from mekonomen.se. query is the full product URL. Prices stay in Swedish kronor. |
-| [Mekonomen Search API](#mekonomen-search-api) | `/v2/mekonomen/search` | 200 | Car parts and accessories on mekonomen.se. query is a parts keyword such as oljefilter, or a full results URL. page starts at 1. |
+| [Mekonomen Product API](#mekonomen-product-api) | `/v2/mekonomen/product` | 200 | Get the name, brand, article number, price in Swedish kronor, image and stock status of a car part from its mekonomen.se product URL. |
+| [Mekonomen Search API](#mekonomen-search-api) | `/v2/mekonomen/search` | 200 | Search car parts on mekonomen.se by keyword or results URL and get names, brands, article numbers, prices in Swedish kronor and images. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=mekonomen-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Mekonomen Product API
 
-One car part from mekonomen.se. query is the full product URL. Prices stay in Swedish kronor.
+Get the name, brand, article number, price in Swedish kronor, image and stock status of a car part from its mekonomen.se product URL.
 
 `GET | POST https://api.piloterr.com/v2/mekonomen/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ One car part from mekonomen.se. query is the full product URL. Prices stay in Sw
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full mekonomen.se product URL. Example: https://www.mekonomen.se/oljefilter-mahle-12669993 |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed part. Example: false |
+| `query` | string | ✅ | Full product URL on mekonomen.se, such as a url value returned by Mekonomen Search. |
+| `return_page_source` | boolean | — | When true, returns the page HTML in a result field instead of the parsed part. |
 
 ### Python example
 
@@ -142,19 +142,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `sku` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `brand` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `currency` | string |  |
-| `availability` | string |  |
-| `price_display` | string |  |
+| `sku` | string | Mekonomen article number. |
+| `url` | string | Product page URL. |
+| `name` | string | Product name. |
+| `brand` | string | Brand of the part. |
+| `image` | string | URL of the product image. |
+| `price` | integer | Price in Swedish kronor. |
+| `currency` | string | Currency code, SEK. |
+| `availability` | string | Stock status as a schema.org value, such as InStock or OutOfStock. |
+| `price_display` | string | Price as written on the page. |
 
 ## Mekonomen Search API
 
-Car parts and accessories on mekonomen.se. query is a parts keyword such as oljefilter, or a full results URL. page starts at 1.
+Search car parts on mekonomen.se by keyword or results URL and get names, brands, article numbers, prices in Swedish kronor and images.
 
 `GET | POST https://api.piloterr.com/v2/mekonomen/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -162,9 +162,9 @@ Car parts and accessories on mekonomen.se. query is a parts keyword such as olje
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Parts keyword or a mekonomen.se search URL. Example: oljefilter |
-| `page` | number | — | Page number, starting at 1. Example: 1 |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed parts. Example: false |
+| `query` | string | ✅ | Part keyword, or a full results URL on mekonomen.se. |
+| `page` | number | — | Page number, starting at 1. |
+| `return_page_source` | boolean | — | When true, returns the page HTML in a result field instead of the parsed parts. |
 
 ### Python example
 
@@ -268,7 +268,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Parts on the page, each with name, url, sku, brand, price, price_display, currency and image when published. |
 | `results[].sku` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -277,7 +277,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].price` | integer |  |
 | `results[].currency` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next (URL of the next page), when published. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -311,7 +311,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Mekonomen plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Mekonomen plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=mekonomen-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -327,7 +327,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/mekonomen/product` **200**, `/v2/mekonomen/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/mekonomen/product` **200**, `/v2/mekonomen/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=mekonomen-scraper) for plans.
 
 ### What data does the Mekonomen API return?
 
@@ -374,20 +374,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=mekonomen-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=mekonomen-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mekonomen-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=mekonomen-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Mekonomen is a trademark of its respective owner. This repository is not affiliated with or endorsed by Mekonomen. Examples are released under the MIT license.</sub>
